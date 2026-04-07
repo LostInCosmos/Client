@@ -1,0 +1,65 @@
+.dashboard-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f5fb;
+}
+
+.dashboard-main {
+  margin-left: 220px;
+  padding: 36px 32px;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.page-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1e1e2f;
+  margin-bottom: 24px;
+}
+
+.status-text {
+  color: #666;
+  font-size: 15px;
+}
+
+.status-error {
+  color: red;
+  font-size: 15px;
+}
+
+.data-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.data-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+.data-card-key {
+  font-size: 13px;
+  text-transform: uppercase;
+  color: #888;
+  margin: 0 0 8px 0;
+  letter-spacing: 0.5px;
+}
+
+.data-card-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e1e2f;
+  margin: 0;
+}
+
+.data-card pre {
+  font-size: 13px;
+  color: #444;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}

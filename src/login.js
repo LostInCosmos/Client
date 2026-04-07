@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./login.css";
 
-export default function Login() {
+export default function Login({ onLoginSuccess }) {
   const [isLogin, setIsLogin] = useState(true);
   const [form, setForm] = useState({ name: "", password: "", email: "" });
   const [error, setError] = useState("");
@@ -29,11 +29,19 @@ export default function Login() {
       });
 
       const data = await res.json();
+      console.log("login response:", data);
 
       if (!res.ok) {
-        setError(data.message || "Something went wrong.");
+        setError(data.message || data.detail || "Something went wrong.");
       } else {
-        alert(isLogin ? "Login successful!" : "Registration successful!");
+        if (isLogin) {
+          if (data.key) localStorage.setItem("userKey", data.key);
+          onLoginSuccess();
+        } else {
+          alert("Registration successful! Please login.");
+          setIsLogin(true);
+          setForm({ name: "", password: "", email: "" });
+        }
       }
     } catch (err) {
       setError("Network error. Please try again.");
